@@ -52,7 +52,21 @@ func rearrange(input string) string {
 	// for each input, check first if there is an equal character.
 	// if yes, this goes to the start of the output to maximize the path length
 	// if no, then find the next longest path character and place it accordingly
-	for _, r := range runes {
+	for i, r := range runes {
+		if i == 0 && slices.Contains(runes, 'r') {
+			output = append([]rune{'r'}, output...)
+			// delete one of the 'r' from the original runes slice
+			index := slices.Index(runes, 'r')
+			if index != -1 {
+				runes = slices.Delete(runes, index, index)
+			}
+		} else {
+			if slices.Contains(runes, r) {
+				output = append([]rune{r}, output...)
+			} else {
+
+			}
+		}
 
 	}
 	return string(output)
